@@ -1,0 +1,117 @@
+:root {
+    --forest-black: #0a0f0a;
+    --radioactive-green: #39ff14;
+    --creature-red: #8b0000;
+    --text-grey: #cccccc;
+    --chitchat-yellow: #f2bb3a;
+    --chitchat-green: #305f0d;
+    
+    /* [NOVO] Variável para a fonte monospaced */
+    --font-boot: 'Courier New', Courier, monospace;
+}
+
+body {
+    background-color: var(--forest-black);
+    color: white;
+    font-family: var(--font-boot); /* Atualizado para usar a variável */
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* [NOVO] Esconde o conteúdo principal inicialmente */
+#main-content {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease-in-out;
+}
+
+/* Efeito de Scanline/Ruído */
+body::before {
+    content: " ";
+    display: block;
+    position: fixed;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 9999;
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+}
+
+/* ... Estilos anteriores do Header, Logo, Botão, Section, H2, Boxes ... 
+   (Mantenha-os aqui para o site principal funcionar) */
+
+header { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('floresta-nevoa.png'); background-size: cover; text-align: center; }
+.logo { max-width: 400px; filter: drop-shadow(0 0 10px var(--creature-red)); animation: flicker 3s infinite; }
+.btn-action { border: 2px solid var(--radioactive-green); color: var(--radioactive-green); padding: 15px 30px; text-decoration: none; text-transform: uppercase; font-weight: bold; transition: 0.3s; margin-top: 20px; }
+.btn-action:hover { background: var(--radioactive-green); color: black; box-shadow: 0 0 20px var(--radioactive-green); }
+section { padding: 100px 10%; border-bottom: 1px solid #1a1a1a; }
+h2 { color: var(--creature-red); font-size: 2.5em; text-transform: uppercase; }
+.warning-box { border-left: 5px solid var(--creature-red); padding: 20px; background: rgba(139, 0, 0, 0.1); }
+.message-box { border-left: 5px solid var(--chitchat-green); padding: 20px; background: rgba(60, 139, 0, 0.1); }
+.status-box { border-left: 5px solid var(--chitchat-yellow); padding: 20px; background: rgba(137, 139, 0, 0.1); }
+
+@keyframes flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+    20%, 22%, 24%, 55% { opacity: 0.4; }
+}
+
+/* Estilos de Janela (do passo anterior) */
+.window-popup { opacity: 0; transform: scale(0.85); transition: opacity 0.15s ease-out, transform 0.15s ease-out; border-top: 15px solid #222; border-right: 2px solid #222; border-bottom: 2px solid #222; }
+.window-popup.open { opacity: 1; transform: scale(1); }
+
+
+/* =========================================
+   [NOVO] ESTILOS DA TELA DE BOOT
+   ========================================= */
+
+#boot-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: black; /* Fundo totalmente preto */
+    color: #00ff00; /* Verde terminal clássico */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 20px;
+    z-index: 10000; /* Acima de tudo, inclusive scanlines */
+    box-sizing: border-box;
+    font-family: var(--font-boot);
+    
+    /* Efeito de saída */
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+
+/* Estado escondido (efeito de desligar) */
+#boot-screen.hidden {
+    opacity: 0;
+    transform: scale(1.1); /* Dá uma leve expandida ao sumir */
+    pointer-events: none;
+}
+
+/* No seu CSS, mude apenas a classe .cursor */
+.cursor {
+    display: inline-block;
+    width: 10px;
+    height: 1.1em;
+    background-color: #00ff00;
+    animation: blink 0.8s infinite;
+    vertical-align: middle; /* Alinha com o texto */
+}
+
+/* Garanta que o boot-text e o cursor estejam no mesmo fluxo */
+.boot-text {
+    display: inline; /* Para o cursor ficar na mesma linha da última letra */
+    font-size: 1.1em;
+    line-height: 1.2;
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+}

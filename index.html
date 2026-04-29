@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creature in the Woods - CRAWLNICS.OS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+    <source src="bg-music.mp3" type="audio/mpeg">
+        Seu navegador não suporta áudio.
+    </audio>
+
+    <div id="boot-screen">
+        <pre class="boot-text" id="typewriter">
+        </pre>
+        <div class="cursor"></div>
+    </div>
+
+    <main id="main-content">
+        <header>
+            <img src="logo.png" alt="Creature in the Woods" class="logo">
+            <p>A insanidade é o único caminho para a verdade.</p>
+            <a href="#sobre" class="btn-action">Entrar na Mata</a>
+        </header>
+
+        <section id="sobre">
+            <h2>    A Missão</h2>
+            <p>Algo deu errado no Setor 4 da Mata, proximo à Estátua da Providencia. Tonéis de lixo estão vazando, e as provas do incidente foram espalhadas pelo vento. Sua tarefa é simples: colete os arquivos, limpe o lixo e saia com vida.</p>
+            <p>A Crawlnics tentou esconder de todos, mas agora a entidade está livre. Depois de muito tempo a verdade foi revelada.</p>
+            <p>Mas lembre-se: <strong>Se você ouvir um sussurro que não é seu, já é tarde demais. Ele sabe o que você está pensando.</strong></p>
+        </section>
+
+        <section style="background-color: #050505;">
+            <h2>A Entidade Vermelha</h2>
+            
+            <div class="warning-box window-popup">
+                <p><strong>ALERTA DE SEGURANÇA:</strong> DIVERS relataram uma silhueta vermelha bizarra. Ela não ataca fisicamente de imediato. Ela entra. Ela corrói a percepção. Se sua visão começar a falhar, você já está sob controle dela.</p>
+            </div><br>
+            
+            <div class="warning-box window-popup" style="transition-delay: 0.1s;">
+                <p><strong>ALERTA DE SEGURANÇA:</strong> Sistemas de segurança estão em alerta. Procedimentos de evacuação em andamento.</p>
+            </div><br>
+            
+            <h2>As Mensagens Desconhecidas...</h2>
+            
+            <div class="message-box window-popup">
+                <img src="chitchat.png" alt="" width="100px">
+                <p><strong>APP.CHITCHAT! ||</strong> Mensagem de @DESCONHECIDO: <br><br> "Não olhe para os olhos dela. Ela vê tudo." </p>
+            </div><br>
+            
+            <div class="message-box window-popup">
+                <img src="chitchat.png" alt="" width="100px">
+                <p><strong>APP.CHITCHAT! ||</strong> Mensagem de @DESCONHECIDO: <br><br> "Não confie em ninguém... a estátua esconde algo. procure."</p>
+            </div><br>
+            
+            <div class="status-box window-popup">
+                <p><strong>APP.CHITCHAT! ||</strong> SISTEMA: Conversa finalizada pelo usuário na ponte. </p>
+            </div><br>
+        </section>
+    </main>
+
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+    const bootScreen = document.getElementById('boot-screen');
+    const mainContent = document.getElementById('main-content');
+    const typewriter = document.getElementById('typewriter');
+
+    // As linhas que serão "digitadas"
+    const lines = [
+        "CRAWLNICS.OS(R) BIOS v0.99.1 beta",
+        "Copyright (C) 2077 Crawlnics Corporation.",
+        "All Rights Reserved.",
+        "",
+        "CPU: CrawlCorp(TM) Entity-Aware Processor @ 13.3MHz",
+        "Memory Test : 640K Base + 384K Extended ... [OK]",
+        "",
+        "Detecting IDE Primary Master ... [CREATURE_LOG_A.DAT]",
+        "Detecting IDE Primary Slave  ... [NONE]",
+        "Detecting IDE Secondary Master... [WHISPERS.TSV]",
+        "",
+        "System Security Check: ",
+        "> Firewall............ [DISABLED BY ADMIN]",
+        "> Perception Shield... [WARNING: CORRUPTED]",
+        "> Entity Sensor....... [ONLINE]",
+        "> Reaching Security CRAWL.SECURITY....... [REACHED]",
+        "",
+        "Entering Sector 4 Protocol...",
+        "Booting 'WOODS_INTERFACE.EXE'................",
+        "..........................................",
+        "......................... [LOAD COMPLETE]"
+    ];
+
+    let lineIndex = 0;
+
+    function typeLine() {
+        if (lineIndex < lines.length) {
+            // Adiciona a linha atual + uma quebra de linha
+            typewriter.textContent += lines[lineIndex] + "\n";
+            lineIndex++;
+            
+            // Ajuste a velocidade aqui (ex: 150ms entre cada linha)
+            // Use um valor aleatório pequeno para parecer mais real
+            let delay = Math.random() * 200 + 50; 
+            setTimeout(typeLine, delay);
+        } else {
+            // Quando terminar de digitar, espera 1.5s e entra no site
+            setTimeout(finishBoot, 1500);
+        }
+    }
+
+function finishBoot() {
+    const music = document.getElementById('bg-music');
+    
+    // Tenta tocar a música
+    music.play().catch(error => {
+        console.log("Autoplay bloqueado. A música tocará após o primeiro clique.");
+    });
+
+    bootScreen.classList.add('hidden');
+    setTimeout(() => {
+        bootScreen.style.display = 'none';
+        mainContent.style.opacity = '1';
+        mainContent.style.visibility = 'visible';
+    }, 500);
+}
+
+    // Inicia a digitação
+    typeLine();
+
+    // -- MANTENHA A LÓGICA DO INTERSECTION OBSERVER DO SCROLL ABAIXO --
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('open');
+            } else {
+                entry.target.classList.remove('open');
+            }
+        });
+    }, { threshold: 0.2 });
+
+    const popups = document.querySelectorAll('.window-popup');
+    popups.forEach(popup => observer.observe(popup));
+});
+    </script>
+</body>
+</html>
